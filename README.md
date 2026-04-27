@@ -1,33 +1,85 @@
+
 AIM
 
-To study and implement real-world data analysis techniques using Python for analyzing COVID-19 pandemic data through data cleaning, preprocessing, aggregation, visualization, and trend analysis with the help of Pandas, NumPy, and Plotly.
+To study and implement real-world and interactive visualization techniques using Python.
 
 THEORY
+Treemap (plotly.express.treemap)
 
-Data analysis is the process of collecting, cleaning, transforming, and interpreting data to obtain useful insights. In this experiment, a real-world COVID-19 dataset containing information about confirmed, recovered, and death cases across different countries and states was analyzed using Python libraries such as Pandas and NumPy.
+A Treemap is used to represent hierarchical data using nested rectangles. The size of each rectangle depends on its numerical value such as budget or sales. It is a better alternative to a pie chart when there are many categories because it uses space more efficiently.
 
-The dataset was first preprocessed by removing unnecessary columns and converting the data into suitable formats like datetime and numerical types. New metrics such as active cases were also calculated from the existing data. Further analysis involved grouping, filtering, sorting, and aggregating the data to obtain country-wise and state-wise statistics.
+Algorithm
+Take categorical or hierarchical data along with numerical values
+Divide the total available space into rectangles
+Assign colors, labels, and sizes based on values
+Display the nested rectangles clearly
+Explanation of Commands
+px.treemap(...) – Creates the treemap visualization
+path=['Department'] – Defines the hierarchy of categories
+values='Budget' – Sets the numerical column used for rectangle size
+Dendrogram (scipy.cluster.hierarchy)
 
-To improve understanding, interactive visualizations such as choropleth maps were created using Plotly to show the worldwide spread of cases. Time-series analysis was also performed to study daily growth patterns and trends. This type of real-world data analysis is important for understanding disease spread, comparing different regions, and supporting better decision-making based on data.
+A Dendrogram is a tree-like diagram used in hierarchical clustering. It helps in showing how data points are grouped together based on similarity. The height of the branches shows the distance or difference between clusters.
 
-ONE-LINE EXPLANATIONS OF FUNCTIONS USED
-read_csv() – Loads data from a CSV file into a DataFrame
-head() – Displays the first few rows of the dataset for quick checking
-drop() – Removes unwanted columns from the dataset
-info() – Shows details like column names, data types, and non-null values
-astype() – Converts columns into suitable data types
-max() – Finds the maximum value in a column, such as the latest date
-groupby() – Groups data based on specific categories
-sum() – Calculates total values within grouped data
-reset_index() – Converts grouped indices back into normal columns
-value_counts() – Counts how many times each unique value appears
-nunique() – Returns the number of unique values in a column
-unique() – Displays all distinct values in a column
-fillna() – Replaces missing or null values in the dataset
-sort_values() – Arranges data in ascending or descending order
-iloc[] – Accesses data using integer-based positions
-choropleth() – Creates an interactive map based on geographical data values
-shape – Shows the number of rows and columns in the dataset
+Algorithm
+Calculate the distance between all data points
+Merge the two closest points into one cluster
+Recalculate the distance between the new cluster and remaining points
+Repeat the process until all points form one large cluster
+Explanation of Commands
+linkage(data, method='ward') – Performs hierarchical clustering using Ward’s method
+dendrogram(linked) – Draws the tree structure of clustered data
+Venn Diagram
+
+A Venn Diagram shows the relationship between different sets using overlapping circles. The common area shows shared elements, while separate areas show unique elements.
+
+Algorithm
+Take Set A and Set B
+Find common elements (intersection)
+Find unique elements of each set
+Draw circles with overlapping areas and labels
+Explanation of Commands
+venn2([A, B], set_labels=...) – Creates a Venn diagram for two sets and shows their relationship
+Sankey Diagram (plotly.graph_objects.Sankey)
+
+A Sankey Diagram shows the flow of data, money, energy, or people from one stage to another. The width of each connection is proportional to the amount of flow.
+
+Algorithm
+Define all stages as nodes
+Define the connection between nodes using source, target, and value
+Arrange the nodes for better visualization
+Draw flow bands with width based on values
+Explanation of Commands
+go.Sankey(...) – Creates the Sankey diagram
+node=dict(label=...) – Defines the stages or checkpoints
+link=dict(source, target, value) – Defines the flow between stages
+3D Scatter Plot (plotly.express.scatter_3d)
+
+A 3D Scatter Plot is used to study the relationship among three numerical variables using X, Y, and Z axes. It helps in identifying clusters and patterns in three dimensions.
+
+Algorithm
+Select three numerical variables
+Map them to X, Y, and Z axes
+Plot each row as a point in 3D space
+Allow interactive rotation for better analysis
+Explanation of Commands
+px.scatter_3d(df, x=..., y=..., z=...) – Creates an interactive 3D scatter plot using selected columns
+Radar Chart (plotly.graph_objects.Scatterpolar)
+
+A Radar Chart, also called a Spider Chart, is used to compare multiple variables from a central point. It is useful for performance analysis and skill comparison.
+
+Algorithm
+Create circular axes for each category
+Set a scale for values from center outward
+Plot values on each axis
+Connect the points to form a polygon
+Explanation of Commands
+go.Scatterpolar(...) – Creates a radar chart using polar coordinates
+r=values – Sets the numerical values for radius
+theta=skills – Sets the category names around the circle
+fill='toself' – Fills the shape formed by connected points
 CONCLUSION
 
-In this experiment, real-world COVID-19 data analysis was successfully performed using Python. The process included cleaning large datasets, calculating new metrics like active cases, analyzing region-wise statistics, studying time-based trends, and creating interactive visualizations. Overall, this experiment showed how data science techniques can be effectively used to understand real-world problems and generate meaningful insights for better decision-making.
+In this experiment, advanced and interactive visualization techniques were successfully studied using Python. Visualizations like Treemap, Dendrogram, Venn Diagram, Sankey Diagram, 3D Scatter Plot, and Radar Chart helped in understanding hierarchical data, clustering, relationships, data flow, and multi-variable comparisons.
+
+These techniques are more powerful than basic charts because they help in analyzing complex systems and real-world situations more effectively. Learning libraries like Plotly and Scipy improves data storytelling and supports professional-level data analysis.
